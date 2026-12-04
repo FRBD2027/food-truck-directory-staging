@@ -1,4 +1,6 @@
 import {stagingListings} from '../lib/staging-listings.mjs';
 import {Search,dealerFor} from '../lib/ui';
 export async function getServerSideProps({req}){if(!req.pilot){return {props:{rows:await stagingListings(),dealer:null}}}const rows=(await req.pilot.query("select body from listings order by lower(body->>'name')")).rows.map(r=>r.body);return {props:{rows,dealer:await dealerFor(req.pilot)}}}
-export default Search;
+export default function Directory(props) {
+  return <><p><a className="cta" href="/request-a-custom-quote">Request a Custom Quote</a></p><Search {...props} /></>;
+}
