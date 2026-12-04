@@ -1,0 +1,38 @@
+"""Create a standalone read-only review copy. No network calls or external assets."""
+import subprocess,csv,json,html,pathlib,base64,mimetypes
+root=pathlib.Path(__file__).resolve().parents[1]
+rows=json.loads((root/'data/seed.json').read_text())
+with (root/'data/directory.csv').open('w') as f:
+ w=csv.DictWriter(f,fieldnames=rows[0]);w.writeheader();w.writerows(rows)
+h=html.escape
+def opts(vals):
+ return '<option value="">All</option>'+''.join('<option>'+h(v)+'</option>' for v in sorted(set(vals)))
+def asset(name):
+ return 'data:'+mimetypes.guess_type(name)[0]+';base64,'+base64.b64encode((root/'public/brand'/name).read_bytes()).decode()
+def logo(r):
+ name='premier.png' if r['id']=='173' else 'truck.jpg'
+ alt='Premier Food Trucks logo' if r['id']=='173' else ''
+ return f'<img class="builder-logo" alt="{alt}" src="{asset(name)}">'
+excerpts=json.loads(subprocess.check_output(['node','--input-type=module','-e',"""import {excerpt} from './lib/excerpt.mjs';import fs from 'node:fs';console.log(JSON.stringify(Object.fromEntries(JSON.parse(fs.readFileSync('data/seed.json')).map(r=>[r.id,r.excerpt || excerpt(r.description)]))))"""],cwd=root))
+def section(r):
+ return f"""<article data-id="{r['id']}">{logo(r)}<small>{h(r['city'])}, {h(r['state'])}</small><h2><a href="#/builders/{h(r['slug'])}">{h(r['name'])}</a></h2><p>{h(excerpts[r['id']])}</p><p>{h(r['types'].replace('|',' · '))}</p></article>"""
+def profile(r):
+ result=f"""<section id="profile-{h(r['slug'])}" class="profile" hidden><a href="#directory">All manufacturers</a>{logo(r)}<h1 tabindex="-1">{h(r['name'])}</h1><p class="intro">{h(r['city'])}, {h(r['state'])}</p><p class="profile-copy">{h(r['description'])}</p><a class="cta" href="{h(r['website'])}">Visit builder website</a><dl><div><dt>Build types</dt><dd>{h(r['types'].replace('|',', '))}</dd></div><div><dt>Documented service</dt><dd>{h(r['service'].replace('|',', ') or 'Ask builder')}</dd></div><div><dt>Nationwide shipping</dt><dd>{h(r['shipping'])}</dd></div><div><dt>Research date</dt><dd>{r['checked']}</dd></div></dl><h2>Project gallery</h2><p class="fallback">Project photos awaiting permission</p><a href="{h(r['source'])}">Research source</a> · <a href="{h(r['locationSource'])}">Location source</a></section>"""
+ if r.get("phone"):
+  contact=f'<p>{h(r["address"])} · <a href="tel:{h(r["phone"])}">{h(r["phone"])}</a> · <a href="mailto:{h(r["email"])}">{h(r["email"])}</a></p>'
+  result=result.replace('<p class="profile-copy">',contact+'<p class="profile-copy">',1)
+ return result
+
+s="""<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Food Truck Builder Directory · Private preview</title><style>"""+(root/'styles/main.css').read_text()+"""</style><header><picture><source media="(max-width:640px)" srcset="SHIELD"><img class="brandmark" alt="Food Truck Builder Directory" src="WORDMARK"></picture><small>Private pilot</small></header><main><section id="directory"><section class="workshop"><div class="workshop-copy"><h1>Find your mobile kitchen builder.</h1><p>Compare the shops that build food trucks, trailers and carts. Start with the kind of kitchen you want to put on the road.</p><div class="build-links"><button type="button" data-build="Food truck">Trucks</button><button type="button" data-build="Food trailer">Trailers</button><button type="button" data-build="Food cart">Carts</button></div><a href="https://foodtruckbuilderdirectory.com/how-to-choose-a-builder/">Read the free buyer’s guide</a></div><img class="workshop-photo" src="WORKSHOPPHOTO" alt="Illustration of a teal food truck with its service window open inside a fabrication shop"/></section><div class="search-intro"><h2>Browse builders</h2><button type="button" id="owner-search">Own a shop? Find your listing</button></div><section class="filters"><label>Builder name<input type="search" id="q"></label><label>Shop located in<select id="state">"""+opts(r['state'] for r in rows)+"""</select></label><label>Build type<select id="type">"""+opts(t for r in rows for t in r['types'].split('|'))+"""</select></label><label>Serves my state<input id="area" placeholder="e.g. Kentucky" list="states"><datalist id="states">"""+opts('Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|District of Columbia|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming'.split('|'))+"""</datalist></label><label><input id="ship" type="checkbox"> Confirmed nationwide shipping</label><button id="clear">Clear filters</button></section><section class="sponsors"><aside><small>Advertisement</small><h3>Freightliner step vans</h3><p>Talk with Dan Fletcher at Fyda about a chassis for your next build.</p><a href="tel:+15137072427">Call Dan · 513-707-2427</a></aside><aside><small>Advertisement · proposed placement</small><img class="builder-logo" src="PFTLOGO" alt="Premier Food Trucks logo"><h3>Premier Food Trucks</h3><p>Custom food trucks built in Florida.</p><a href="https://www.premierfoodtrucks.com/">Explore Premier’s builds</a></aside></section><h2 id="count" aria-live="polite">"""+str(len(rows))+""" listings</h2><div class="cards">"""+''.join(section(r) for r in rows)+"""</div><footer>Read-only review copy · November 30, 2026</footer></section>"""+''.join(profile(r) for r in rows)+"""</main><script>const rows="""+json.dumps(rows).replace('<','\\u003c')+""";const get=id=>document.getElementById(id);function filter(){document.querySelectorAll("[data-build]").forEach(el=>el.setAttribute("aria-pressed",String(el.dataset.build===get("type").value)));let n=0;const area=get('area').value.trim().toLowerCase(),valid=[...get('states').options].some(o=>o.value.toLowerCase()===area);for(const r of rows){let show=r.name.toLowerCase().includes(get('q').value.toLowerCase().trim())&&(!get('state').value||r.state===get('state').value)&&(!get('type').value||r.types.split('|').includes(get('type').value))&&(!area||valid&&(r.service==='US'||r.service.toLowerCase().split('|').includes(area)))&&(!get('ship').checked||r.shipping==='Yes');document.querySelector('[data-id="'+r.id+'"]').hidden=!show;if(show)n++}get('count').textContent=n?n+' listing'+(n===1?'':'s'):'No matches. Try a broader filter.'}document.querySelector('.filters').oninput=filter;get('clear').onclick=()=>{for(const e of document.querySelectorAll('select,input')){e.value='';e.checked=false}filter()};document.querySelectorAll('[data-build]').forEach(button=>button.onclick=()=>{get('type').value=button.dataset.build;filter();get('count').scrollIntoView()});
+get('owner-search').onclick=()=>get('q').focus();
+function navigate(){
+ const slug=location.hash.startsWith('#/builders/')?location.hash.slice('#/builders/'.length):'';
+ const active=get('profile-'+slug);;
+ get('directory').hidden=!!active;
+ document.querySelectorAll('.profile').forEach(el=>el.hidden=el!==active);
+ document.title=(active?active.querySelector('h1').textContent:'Find a food truck builder')+' · Food Truck Builder Directory';
+ if(active){active.querySelector('h1').focus({preventScroll:true});window.scrollTo(0,0)}
+}
+window.addEventListener('hashchange',navigate);navigate();</script></html>"""
+s=s.replace('WORKSHOPPHOTO',asset('workshop.webp')).replace('SHIELD',asset('shield.jpg')).replace('WORDMARK',asset('wordmark.png')).replace('PFTLOGO',asset('premier.png'))
+(root.parent/'Food_Truck_Directory_Preview.html').write_text(s)
