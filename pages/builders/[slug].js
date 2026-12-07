@@ -1,5 +1,5 @@
 import {stagingListings} from '../../lib/staging-listings.mjs';
-import {BuilderSocialLinks} from '../../lib/builder-social-links';
+import BuilderSocialLinks from '../../lib/builder-social-links';
 import {useState} from 'react';
 import {BuilderLogo} from '../../lib/ui';
 export async function getServerSideProps({req,params}){if(!req.pilot){const [row]=await stagingListings(params.slug);return row?{props:{row,photos:[],hosted:true}}:{notFound:true}}const db=req.pilot,row=(await db.query('select body from listings where slug=$1',[params.slug])).rows[0]?.body;if(!row)return {notFound:true};let photos=(await db.query('select id,caption from media where lid=$1 order by id',[row.id])).rows;return {props:{row,photos}}}
