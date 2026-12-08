@@ -1,16 +1,23 @@
 import Head from 'next/head';
 import Link from 'next/link';
-import { stagingListings } from '../../../lib/staging-listings.mjs';
+import { stateDirectoryListings, statesWithBuilders, stateSlug } from '../../../lib/state-directory.mjs';
 import { Cards } from '../../../lib/ui';
-import { statePages } from './index';
 
-export async function getServerSideProps({ params }) {
-  if (!Object.hasOwn(statePages, params.state)) return { notFound: true };
-  const { name, intro } = statePages[params.state];
-  const rows = await stagingListings();
-  const local = rows.filter(row => row.state === name);
-  const other = rows.filter(row => row.state !== name &&
-    (row.service || '').split('|').some(area => area.trim() === name || area.trim() === 'US'));
+const stateIntros = {
+  arizona: 'Compare Arizona shops for your mobile kitchen. If you plan to tour a shop or pick up your build, confirm the fabrication location before making the trip.',
+  colorado: 'Compare Colorado shops for your mobile kitchen. If you plan to take a trailer to events in the mountains, tell the builder where you’ll operate so you can discuss towing and equipment needs early.',
+};
+
+export async function getServerSideProps({ req, params }) {
+  const rows = await stateDirectoryListings(req);
+  const state = statesWithBuilders(rows).find(({ slug }) => slug === params.state);
+  if (!state) return { notFound: true };
+
+  const { slug, name } = state;
+  const intro = stateIntros[slug] || `Compare mobile kitchen builders based in ${name} and shops that report serving the state.`;
+  const local = rows.filter(row => stateSlug(row.state) === slug);
+  const other = rows.filter(row => stateSlug(row.state) !== slug &&
+    (row.service || '').split('|').some(area => [slug, 'us'].includes(stateSlug(area))));
   return { props: { name, intro, local, other } };
 }
 
@@ -25,7 +32,7 @@ export default function StateBuilders({ name, intro, local, other }) {
     <p>{intro}</p>
     <section aria-labelledby="local-builders">
       <h2 id="local-builders">Builders located in {name}</h2>
-      {local.length ? <Cards rows={local} /> : <p>There are no local shops listed for {name} yet.</p>}
+      <Cards rows={local} />
     </section>
     <section aria-labelledby="serving-builders">
       <h2 id="serving-builders">Out-of-state builders serving {name}</h2>
