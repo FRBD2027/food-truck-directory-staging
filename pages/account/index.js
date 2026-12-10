@@ -75,7 +75,7 @@ export default function Account({ configured = false, email = '', isAdmin = fals
     <p>Signed in as {email || 'your account'}.</p>
     {notice && <p className="notice" role="status">{notice}</p>}
     {warning && <p className="notice error">{warning}</p>}
-    {isAdmin && <p><a className="cta" href="/admin/queue">Review claims and new listings</a></p>}
+    {isAdmin && <p><a className="cta" href="/review">Review claims and new listings</a></p>}
     <p><a className="cta" href="/account/submit">Submit a company that is not listed</a></p>
 
     <h2>Your listings</h2>

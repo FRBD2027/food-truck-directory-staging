@@ -71,7 +71,7 @@ export default async function submissions(req, res) {
         'Account email: ' + (session.email || 'not on the sign-in token'),
         'Listing id: ' + id,
         'Proposed link: ' + savedSlug,
-        'Review queue: ' + (origin ? origin + '/admin/queue' : '/admin/queue'),
+        'Review queue: ' + (origin ? origin + '/review' : '/review'),
         '',
         parsed.body.description,
       ].join('\n'),

@@ -2,7 +2,7 @@
 
 This is the setup for builder sign-in on the hosted directory. Builders can claim an existing company page or submit a company that is not listed yet. Every claim and every new listing waits for Daniel to approve or reject it. After approval, that builder owns the listing and later edits go live immediately.
 
-The old local editorial desk (`npm start` on port 3040, page `/admin`) is unchanged. Use the hosted Vercel site for builder accounts. The review page there is `/admin/queue`.
+The old local editorial desk (`npm start` on port 3040, page `/admin`) is unchanged. Use the hosted Vercel site for builder accounts. The review page there is `/review`. The old address `/admin/queue` redirects there.
 
 Nothing in this setup edits or deletes the 106 listings already in the directory. The migration only adds columns, tables, and access rules.
 
@@ -14,7 +14,7 @@ In the Vercel project, set these for Preview (and Production when you launch it)
 | --- | --- | --- |
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase → Project Settings → Data API → Project URL | `https://jrlcfcombxjowggplzqg.supabase.co` |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Supabase → Project Settings → API Keys → publishable key | Safe for the browser. Do **not** paste the secret key here. An older anon key also works if that is what the dashboard shows. |
-| `SUPABASE_SECRET_KEY` | Already set for the directory | Server only. The public pages use it to read listings. |
+| `SUPABASE_SECRET_KEY` | Already set for Production | Server only. Quote requests use it. The public directory can also use the publishable key, which is what the preview uses. |
 | `RESEND_API_KEY` | Already set for quote requests | Reused for claim and new-listing emails. |
 | `QUOTE_FROM_EMAIL` | Already set for quote requests | The From address on those emails. |
 
@@ -89,7 +89,7 @@ where email = 'foodtruckbuilderdirectory@gmail.com'
 on conflict (user_id) do nothing;
 ```
 
-4. Sign out and sign back in, then open `/admin/queue`.
+4. Sign out and sign back in, then open `/review`.
 
 There is no automatic approval. An account that is not in `admin_users` cannot open the queue.
 
@@ -101,7 +101,7 @@ If Vercel Deployment Protection is on, open the preview while you are logged int
 2. Create a second builder account with a different email.
 3. Open a company page. Use **Claim this listing**. Enter your name, role, business email, phone, and a note.
 4. The builder account shows the claim as waiting. The public page does not change.
-5. Daniel's Gmail gets a message, and the claim appears at `/admin/queue`.
+5. Daniel's Gmail gets a message, and the claim appears at `/review`.
 6. Approve it. That account is now the owner. Rejecting it leaves the listing unowned. Approving also rejects any other waiting claims for that same company.
 7. As the owner, edit the description and save. The public page updates immediately, with no second review.
 8. Sign in as a builder who is not in the directory. **Submit a company that is not listed**. It does not appear in search.

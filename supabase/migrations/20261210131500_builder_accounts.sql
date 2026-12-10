@@ -409,6 +409,7 @@ grant execute on function public.reject_listing_submission(text) to authenticate
 -- Public pages must still ask only for status = published.
 revoke all on table public.listing_claims from anon, authenticated;
 revoke all on table public.admin_users from anon, authenticated;
+grant select on table public.listings to anon;
 grant select, insert, update on table public.listings to authenticated;
 grant select, insert, update on table public.listing_claims to authenticated;
 grant select on table public.admin_users to authenticated;

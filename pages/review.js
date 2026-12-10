@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { loginRedirect, readSession } from '../../lib/directory-session.mjs';
+import { loginRedirect, readSession } from '../lib/directory-session.mjs';
 
 function when(value) {
   return typeof value === 'string' ? value.slice(0, 16).replace('T', ' ') + ' UTC' : '';
@@ -23,7 +23,7 @@ function summary(body) {
 export async function getServerSideProps({ req, res }) {
   const session = await readSession(req, res);
   if (!session.configured) return { props: { configured: false } };
-  if (!session.userId) return loginRedirect('/admin/queue');
+  if (!session.userId) return loginRedirect('/review');
   if (session.needsSetup) return { props: { configured: true, needsSetup: true } };
   if (!session.isAdmin) return { props: { configured: true, forbidden: true, email: session.email } };
 

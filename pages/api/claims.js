@@ -82,7 +82,7 @@ export default async function claims(req, res) {
         'Listing: ' + name,
         'Listing id: ' + listing.data.id,
         'Public page: ' + (origin ? origin + '/builders/' + listing.data.slug : listing.data.slug),
-        'Review queue: ' + (origin ? origin + '/admin/queue' : '/admin/queue'),
+        'Review queue: ' + (origin ? origin + '/review' : '/review'),
         '',
         'Name: ' + claimantName,
         'Role: ' + role,
