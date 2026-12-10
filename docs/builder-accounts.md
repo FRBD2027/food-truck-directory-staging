@@ -105,7 +105,7 @@ On `/review`, **Manage owners** searches by business name.
 - **Change owner** looks up a signed-up email, shows the name and email, then saves. **Notify the new owner by email** starts checked. The message includes a sign-in link to the edit page.
 - If that email has no account, nothing is saved. If it is already the owner, nothing is saved. Waiting claims on that listing are rejected when the owner changes.
 
-Emails to builders use the same Resend settings as quote mail. On the preview those settings are Production-only, so a notification can fail until `RESEND_API_KEY` and `QUOTE_FROM_EMAIL` are also enabled for Preview. The owner change itself still saves.
+Emails to builders use the same Resend settings as quote mail. Sending to someone other than the Resend account owner requires a verified sending domain in Resend, and `QUOTE_FROM_EMAIL` must be an address on that domain. Until then Resend refuses the message. The owner change itself still saves.
 
 ## 6. How to test on the Vercel preview
 

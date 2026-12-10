@@ -111,7 +111,7 @@ export default async function owners(req, res) {
       }
     } catch (error) {
       console.error('Owner changed; notification failed:', listingId, error.message);
-      emailNote = ' The owner was updated, but the email could not be sent. Preview email only works after the Resend settings are enabled for Preview.';
+      emailNote = ' The owner was updated, but the email could not be sent (email provider refused it).';
     }
   }
 
