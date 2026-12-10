@@ -50,4 +50,5 @@ select[multiple]{min-height:9rem}
 .notice{padding:12px 14px;background:#e7f2ef;border-radius:6px}
 .notice.error{background:#fde8e4}
 .claim-box{margin-top:28px}
+.claimed-note{margin-top:18px;color:#495e66;font-size:14px;font-weight:bold}
 article + article{margin-top:14px}

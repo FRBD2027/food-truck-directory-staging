@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import OwnerManager from '../lib/owner-manager';
 import { loginRedirect, readSession } from '../lib/directory-session.mjs';
 
 function when(value) {
@@ -148,5 +149,6 @@ export default function ReviewQueue({ configured = false, needsSetup = false, fo
         <button type="button" disabled={Boolean(busy)} onClick={() => review('submission', 'reject', listing.id)}>Reject this submission</button>
       </p>
     </article>)}
+    <OwnerManager />
   </section>;
 }

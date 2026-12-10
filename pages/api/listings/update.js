@@ -1,4 +1,5 @@
 import { rejectCrossSite, rejectMethod, sendMessage, setupHint } from '../../../lib/api.mjs';
+import { adminEditNotice, formatNoticeDate, listingChanges } from '../../../lib/listing-changes.mjs';
 import { readSession } from '../../../lib/directory-session.mjs';
 import { listingFromInput } from '../../../lib/listing-fields.mjs';
 
@@ -19,12 +20,15 @@ export default async function updateListing(req, res) {
     .eq('id', id)
     .maybeSingle();
   if (current.error) return sendMessage(res, 503, setupHint(current.error) || 'We could not open that listing.');
-  if (!current.data || current.data.owner_id !== session.userId || current.data.status !== 'published') {
+  const isOwner = current.data?.owner_id === session.userId;
+  if (!current.data || current.data.status !== 'published' || (!isOwner && !session.isAdmin)) {
     return sendMessage(res, 403, 'You can edit a listing after your claim or submission is approved.');
   }
 
   const parsed = listingFromInput(req.body, { id, mode: 'edit', current: current.data.body || {} });
   if (!parsed.ok) return sendMessage(res, 400, parsed.message);
+  const changes = listingChanges(current.data.body || {}, current.data.slug, parsed.body, parsed.slug);
+  if (changes.length === 0) return sendMessage(res, 200, 'No changes to save.');
 
   const saved = await session.supabase
     .from('listings')
@@ -37,6 +41,28 @@ export default async function updateListing(req, res) {
     if (saved.error?.code === '23505') return sendMessage(res, 400, 'That listing link is already used. Enter a different one.');
     const hint = saved.error ? setupHint(saved.error) : '';
     return sendMessage(res, 400, hint || saved.error?.message || 'We could not save the listing.');
+  }
+
+  const history = await session.supabase.from('listing_edits').insert({
+    listing_id: id,
+    editor_id: session.userId,
+    editor_email: session.email,
+    changes,
+  });
+  if (history.error) console.error('Listing saved; history failed:', id, history.error.message);
+
+  const ownerId = current.data.owner_id;
+  if (session.isAdmin && ownerId && ownerId !== session.userId) {
+    const note = await session.supabase.from('owner_notices').insert({
+      user_id: ownerId,
+      listing_id: id,
+      message: adminEditNotice({
+        labels: changes.map(change => change.label),
+        listingName: parsed.body.name || current.data.body?.name || 'your listing',
+        date: formatNoticeDate(new Date()),
+      }),
+    });
+    if (note.error) console.error('Listing saved; owner notice failed:', id, note.error.message);
   }
   return sendMessage(res, 200, 'Your changes are live.');
 }

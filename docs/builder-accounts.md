@@ -93,7 +93,21 @@ on conflict (user_id) do nothing;
 
 There is no automatic approval. An account that is not in `admin_users` cannot open the queue.
 
-## 5. How to test on the Vercel preview
+## 5. Owner management and edit history
+
+After the first migration, run `supabase/migrations/20261210150000_owner_management_and_edit_history.sql` in the SQL Editor. It only adds tables and functions. It does not change listing text. Until it runs, owner search, edit history, and account notices are not available. Editing a listing you already own still works.
+
+On a claimed listing, the owner and Daniel see **Edit this listing**. Everyone else sees **Claimed**. Unclaimed listings still show **Claim this listing**. Daniel also sees **Edit this listing** on listings that have no owner. Saving as admin does not make him the owner. The owner gets a notice on **Your account** until they dismiss it. No email is sent for those edits.
+
+On `/review`, **Manage owners** searches by business name.
+
+- **Remove owner** clears the owner. **Notify the previous owner by email** starts unchecked.
+- **Change owner** looks up a signed-up email, shows the name and email, then saves. **Notify the new owner by email** starts checked. The message includes a sign-in link to the edit page.
+- If that email has no account, nothing is saved. If it is already the owner, nothing is saved. Waiting claims on that listing are rejected when the owner changes.
+
+Emails to builders use the same Resend settings as quote mail. On the preview those settings are Production-only, so a notification can fail until `RESEND_API_KEY` and `QUOTE_FROM_EMAIL` are also enabled for Preview. The owner change itself still saves.
+
+## 6. How to test on the Vercel preview
 
 If Vercel Deployment Protection is on, open the preview while you are logged into Vercel before testing.
 
@@ -109,8 +123,12 @@ If Vercel Deployment Protection is on, open the preview while you are logged int
 10. Request a quote and confirm that quote email still arrives, separate from claim emails.
 11. Use **Forgot your password** and set a new one from the email link.
 
-A builder cannot edit someone else's listing, cannot approve their own claim, and cannot see another builder's pending submission.
+A builder who is not an admin cannot edit someone else's listing, cannot approve their own claim, and cannot see another builder's pending submission.
 
-## 6. What is not included
+12. On a claimed listing, sign out. The page should say **Claimed** and should not offer the claim form. Sign in as the owner or as Daniel and the same page should offer **Edit this listing**.
+13. As Daniel, edit someone else's listing. The public page updates, Daniel is not the owner, and the owner's account shows a notice they can dismiss.
+14. On `/review`, search that business. Remove the owner with the email box unchecked, then assign it back and leave the new-owner email box checked.
+
+## 7. What is not included
 
 Photo uploads, paid plans, Stripe, and a verified badge are not part of this change.

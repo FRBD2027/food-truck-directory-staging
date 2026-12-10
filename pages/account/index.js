@@ -1,4 +1,35 @@
+import { useState } from 'react';
 import { loginRedirect, readSession } from '../../lib/directory-session.mjs';
+
+function OwnerNotes({ notes }) {
+  const [items, setItems] = useState(notes);
+  const [message, setMessage] = useState('');
+
+  async function dismiss(id) {
+    const response = await fetch('/api/account/notices', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id }),
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      setMessage(result.message || 'Could not dismiss that notice.');
+      return;
+    }
+    setItems(current => current.filter(item => item.id !== id));
+    setMessage('');
+  }
+
+  if (!items.length) return null;
+  return <section>
+    <h2>Updates from the directory</h2>
+    {items.map(item => <article key={item.id}>
+      <p>{item.message}</p>
+      <button type="button" onClick={() => dismiss(item.id)}>Dismiss</button>
+    </article>)}
+    <p role="status">{message}</p>
+  </section>;
+}
 
 const statusLabel = {
   published: 'Live on the site',
@@ -31,6 +62,12 @@ export async function getServerSideProps({ req, res, query }) {
     .select('id, status, role, created_at, listing_id, listings(slug, body)')
     .eq('user_id', session.userId)
     .order('created_at', { ascending: false });
+  const notes = await session.supabase
+    .from('owner_notices')
+    .select('id, message')
+    .eq('user_id', session.userId)
+    .is('dismissed_at', null)
+    .order('created_at', { ascending: false });
 
   const warning = listings.error || claims.error
     ? 'The account database is not ready yet. Run the Supabase setup steps, then reload this page.'
@@ -58,11 +95,12 @@ export async function getServerSideProps({ req, res, query }) {
         name: row.listings?.body?.name || 'Listing',
         slug: row.listings?.slug || '',
       })),
+      notes: (notes.error ? [] : notes.data || []).map(row => ({ id: row.id, message: row.message })),
     },
   };
 }
 
-export default function Account({ configured = false, email = '', isAdmin = false, notice = '', warning = '', listings = [], claims = [] }) {
+export default function Account({ configured = false, email = '', isAdmin = false, notice = '', warning = '', listings = [], claims = [], notes = [] }) {
   if (!configured) {
     return <section className="form-card">
       <h1>Your account</h1>
@@ -75,6 +113,7 @@ export default function Account({ configured = false, email = '', isAdmin = fals
     <p>Signed in as {email || 'your account'}.</p>
     {notice && <p className="notice" role="status">{notice}</p>}
     {warning && <p className="notice error">{warning}</p>}
+    <OwnerNotes notes={notes} />
     {isAdmin && <p><a className="cta" href="/review">Review claims and new listings</a></p>}
     <p><a className="cta" href="/account/submit">Submit a company that is not listed</a></p>
 
