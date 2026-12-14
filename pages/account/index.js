@@ -126,7 +126,7 @@ export default function Account({ configured = false, email = '', isAdmin = fals
         <p><a href={'/builders/' + listing.slug}>View public page</a></p>
         <p><a href={'/account/edit/' + listing.id}>Edit listing</a></p>
       </>}
-      {listing.status === 'pending' && <p>You can edit this listing after it is approved. It is hidden from the directory until then.</p>}
+      {listing.status === 'pending' && <p><a href={'/account/edit/' + listing.id}>Add a logo and photos</a>. The written details can be edited after the listing is approved. It stays hidden until then.</p>}
       {listing.status === 'rejected' && <p>This submission was not accepted. You can submit a new listing if the details were wrong.</p>}
       {listing.updatedAt && <p>Updated {listing.updatedAt}</p>}
     </article>)}

@@ -78,7 +78,7 @@ export default async function submissions(req, res) {
     });
   } catch (error) {
     console.error('Submission saved; notification failed:', id, error.message);
-    return sendMessage(res, 201, 'Your listing was submitted and is waiting for review. The notification email could not be sent, but it is in the admin queue.');
+    return res.status(201).json({ message: 'Your listing was submitted and is waiting for review. The notification email could not be sent, but it is in the admin queue.', id });
   }
-  return sendMessage(res, 201, 'Your listing was submitted and is waiting for review.');
+  return res.status(201).json({ message: 'Your listing was submitted and is waiting for review. You can add a logo and photos on the next page. They stay hidden until the listing is approved.', id });
 }

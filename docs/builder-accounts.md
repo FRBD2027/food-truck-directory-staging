@@ -129,6 +129,6 @@ A builder who is not an admin cannot edit someone else's listing, cannot approve
 13. As Daniel, edit someone else's listing. The public page updates, Daniel is not the owner, and the owner's account shows a notice they can dismiss.
 14. On `/review`, search that business. Remove the owner with the email box unchecked, then assign it back and leave the new-owner email box checked.
 
-## 7. What is not included
+## 7. Logos and project photos
 
-Photo uploads, paid plans, Stripe, and a verified badge are not part of this change.
+See [listing-images.md](listing-images.md). Paste that migration in the SQL Editor before testing uploads. Paid photo packs, Stripe, and a verified badge are not part of this change.

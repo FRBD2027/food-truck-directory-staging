@@ -1,4 +1,5 @@
 import ListingForm from '../../../lib/listing-form';
+import ListingImagesEditor from '../../../lib/listing-images-editor';
 import { BUILD_TYPES, formValuesFromBody } from '../../../lib/listing-fields.mjs';
 import { loginRedirect, readSession } from '../../../lib/directory-session.mjs';
 
@@ -13,6 +14,16 @@ export async function getServerSideProps({ req, res, params }) {
   const canEdit = row.data && (row.data.owner_id === session.userId || session.isAdmin);
   if (row.error || !row.data || !canEdit) {
     return { props: { configured: true, missing: true } };
+  }
+  if (row.data.status === 'pending') {
+    return {
+      props: {
+        configured: true,
+        id: row.data.id,
+        name: row.data.body?.name || 'This listing',
+        pending: true,
+      },
+    };
   }
   if (row.data.status !== 'published') {
     return { props: { configured: true, waiting: row.data.status, name: row.data.body?.name || 'This listing' } };
@@ -33,13 +44,16 @@ export async function getServerSideProps({ req, res, params }) {
   };
 }
 
-export default function EditListing({ configured = false, missing = false, waiting = '', name = '', id = '', slug = '', asAdmin = false, hasOwner = false, typeOptions = [], initial = null }) {
+export default function EditListing({ configured = false, missing = false, waiting = '', pending = false, name = '', id = '', slug = '', asAdmin = false, hasOwner = false, typeOptions = [], initial = null }) {
   return <section className="form-card">
     <p><a href="/account">Back to your account</a></p>
     <h1>Edit listing</h1>
     {!configured && <p className="notice error">Builder sign-in is not configured on this site yet.</p>}
     {missing && <p>That listing is not on your account.</p>}
-    {waiting === 'pending' && <p>{name} is still waiting for review. You can edit it after it is approved.</p>}
+    {pending && <>
+      <p>{name} is waiting for review. You can add a logo and photos now. They stay hidden until the listing is approved. The written details can be edited after approval.</p>
+      <ListingImagesEditor listingId={id} pending />
+    </>}
     {waiting === 'rejected' && <p>{name} was not accepted. Submit a new listing if you want to try again.</p>}
     {initial && <>
       <p>{asAdmin
@@ -54,6 +68,7 @@ export default function EditListing({ configured = false, missing = false, waiti
         submitLabel="Save and publish"
         donePath={asAdmin ? '/builders/' + slug : '/account?saved=edit'}
       />
+      <ListingImagesEditor listingId={id} />
     </>}
   </section>;
 }
