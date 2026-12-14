@@ -36,5 +36,7 @@ server reads the listings from the staging Supabase project. Set
 SUPABASE_SECRET_KEY to a Supabase secret API key in the Vercel Preview environment.
 Enable Vercel Deployment Protection and verify that a signed-out visitor cannot
 open the preview before sharing it. Keep the live domain on its existing host.
-The hosted preview is read-only. The custom local pilot server still supports
+The hosted preview is read-only for the old editorial desk. Builder sign-in,
+listing claims, and new-listing review run on the hosted site. Setup steps are
+in docs/builder-accounts.md. The custom local pilot server still supports
 editorial operations. Quote submission and delivery are separate from this build.

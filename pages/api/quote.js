@@ -1,4 +1,6 @@
 import {randomUUID} from 'node:crypto';
+import {sendDirectoryEmail} from '../../lib/notify.mjs';
+import {SUPABASE_URL} from '../../lib/supabase/env.mjs';
 
 const types = ['Food truck', 'Concession trailer', 'Other / unsure'];
 const fields = {name: 100, email: 254, location: 150, build_type: 40, details: 3000};
@@ -24,7 +26,7 @@ export default async function quote(req, res) {
   const id = randomUUID();
   try {
     if (!process.env.SUPABASE_SECRET_KEY) throw Error('Supabase key missing');
-    const saved = await fetch('https://jrlcfcombxjowggplzqg.supabase.co/rest/v1/quote_requests', {
+    const saved = await fetch(SUPABASE_URL + '/rest/v1/quote_requests', {
       method: 'POST',
       headers: {apikey: process.env.SUPABASE_SECRET_KEY, 'Content-Type': 'application/json'},
       body: JSON.stringify({id, ...lead}),
@@ -37,20 +39,11 @@ export default async function quote(req, res) {
   }
 
   try {
-    if (!process.env.RESEND_API_KEY || !process.env.QUOTE_FROM_EMAIL) throw Error('Email settings missing');
-    const sent = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {Authorization: 'Bearer ' + process.env.RESEND_API_KEY, 'Content-Type': 'application/json'},
-      body: JSON.stringify({
-        from: process.env.QUOTE_FROM_EMAIL,
-        to: ['foodtruckbuilderdirectory@gmail.com'],
-        reply_to: lead.email,
-        subject: 'New directory quote request',
-        text: Object.entries({id, ...lead}).map(([key, value]) => key + ': ' + value).join('\n')
-      }),
-      signal: AbortSignal.timeout(6000)
+    await sendDirectoryEmail({
+      replyTo: lead.email,
+      subject: 'New directory quote request',
+      text: Object.entries({id, ...lead}).map(([key, value]) => key + ': ' + value).join('\n')
     });
-    if (!sent.ok) throw Error('Email provider status ' + sent.status);
   } catch (error) {
     console.error('Quote saved; notification failed:', id, error.message);
   }
