@@ -12,6 +12,10 @@ export default async function sitemap() {
     { url: SITE_ORIGIN + '/builders/states' },
     ...states.map(state => ({ url: SITE_ORIGIN + '/builders/states/' + state.slug })),
     { url: SITE_ORIGIN + '/how-to-choose-a-builder' },
+    { url: SITE_ORIGIN + '/about' },
+    { url: SITE_ORIGIN + '/contact' },
+    { url: SITE_ORIGIN + '/privacy' },
+    { url: SITE_ORIGIN + '/terms' },
     ...rows.filter(row => row.slug).map(row => ({ url: SITE_ORIGIN + '/builders/' + row.slug })),
   ];
 }
