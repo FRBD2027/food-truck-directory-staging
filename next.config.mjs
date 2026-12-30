@@ -36,6 +36,16 @@ const builderSlugs = [
   'l-a-custom-food-trucks',
   'aaa-commissary-kitchen',
   'mile-high-food-trucks',
+  'retro-revival-trailers',
+  'universal-food-trailer',
+  'cart-king-international',
+  'mobile-kitchen-solutions',
+  'salpicon-food-trucks',
+  'the-fud-trailer-company',
+  'red-fern-dynamics',
+  '800buycart-com',
+  'aa-cater-truck-inc',
+  'best-built-trailer',
 ];
 
 const stateSlugs = [
