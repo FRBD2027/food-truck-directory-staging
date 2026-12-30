@@ -20,7 +20,7 @@ export default function App({ Component, pageProps, liveSite = false }) {
       {blockIndex ? <meta name="robots" content="noindex,nofollow" /> : null}
     </Head>
     <header>
-      <a href="/"><picture><source media="(max-width: 640px)" srcSet="/brand/shield.jpg"/><img className="brandmark" src="/brand/wordmark.png" alt="Food Truck Builder Directory"/></picture></a>
+      <a href="/"><img className="brandmark" src="/banner.png" srcSet="/banner.png 1x, /banner@2x.png 2x" width="1155" height="206" alt="Food Truck Builder Directory"/></a>
       <div className="header-tools"><AccountNav />{liveSite ? null : <small>Private pilot</small>}</div>
     </header>
     <main><Component {...pageProps}/></main>
