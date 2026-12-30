@@ -3,6 +3,7 @@ import NextApp from 'next/app';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import AccountNav from '../lib/account-nav';
+import SiteFooter from '../lib/site-footer';
 import { SiteContext } from '../lib/seo-head';
 import { hostnameFrom, isLiveHost, isPrivatePath } from '../lib/seo.mjs';
 
@@ -21,9 +22,17 @@ export default function App({ Component, pageProps, liveSite = false }) {
     </Head>
     <header>
       <a href="/"><img className="brandmark" src="/banner.png" srcSet="/banner.png 1x, /banner@2x.png 2x" width="1155" height="206" alt="Food Truck Builder Directory"/></a>
-      <div className="header-tools"><AccountNav />{liveSite ? null : <small>Private pilot</small>}</div>
+      <div className="header-tools">
+        <nav className="site-nav" aria-label="Site">
+          <a href="/about">About</a>
+          <a href="/contact">Contact</a>
+        </nav>
+        <AccountNav />
+        {liveSite ? null : <small>Private pilot</small>}
+      </div>
     </header>
     <main><Component {...pageProps}/></main>
+    <SiteFooter />
   </SiteContext.Provider>;
 }
 

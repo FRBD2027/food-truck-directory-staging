@@ -34,8 +34,20 @@ main>a+.builder-logo{margin-top:18px;width:150px;height:100px}
 .gallery-thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
 .gallery-thumbs button{padding:2px;border:2px solid transparent;background:white;min-height:44px}.gallery-thumbs button[aria-pressed=true]{border-color:#126885}.gallery-thumbs img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .header-tools{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:flex-end}
-.account-nav{display:flex;gap:12px;align-items:center}
-header .account-nav a,header .account-nav button.linkish{color:#075269;font-size:15px;font-weight:bold;background:transparent;padding:0;text-decoration:underline}
+.account-nav,.site-nav{display:flex;gap:12px;align-items:center}
+header .account-nav a,header .account-nav button.linkish,header .site-nav a{color:#075269;font-size:15px;font-weight:bold;background:transparent;padding:0;text-decoration:underline}
+.site-footer{max-width:1120px;margin:0 auto;padding:8px 22px 40px;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:8px 16px}
+.site-footer a{font-size:15px}
+.legal-page{max-width:50rem;margin:0 auto;line-height:1.65}
+.legal-page h1{font-size:clamp(2rem,5vw,3.25rem);line-height:1.15}
+.legal-page h2{margin-top:2rem}
+.legal-page h3{margin-top:1.25rem}
+.legal-page a{text-decoration:underline;text-underline-offset:.2em}
+.contact-page{margin-left:auto;margin-right:auto}
+.contact-page h1{font-size:clamp(2rem,5vw,3.25rem)}
+.hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+@media(max-width:640px){.header-tools{width:100%;justify-content:flex-start}.site-footer{padding-bottom:32px}}
 .form-card{max-width:42rem}
 .stack-form{display:grid;gap:16px}
 fieldset{border:1px solid #d5dfe1;border-radius:8px;margin:0;padding:16px}
