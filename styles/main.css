@@ -72,7 +72,7 @@ article + article{margin-top:14px}
 .sponsors .sponsor-premier-logo{display:block;width:auto;height:auto;max-width:min(100%,233px);max-height:min(100%,198px);object-fit:contain;background:transparent}
 .sponsor-stepvan h3,.sponsor-premier h3{font-size:1.28rem;font-weight:700;margin:6px 0 4px}
 .sponsor-stepvan p,.sponsor-premier p{margin:4px 0}
-.sponsor-premier a{margin-top:auto;align-self:flex-start;font-weight:700}
+.sponsor-premier a{display:inline-block;margin-top:8px;align-self:flex-start;font-weight:700}
 .sponsor-phone{font-weight:700;font-size:1.08rem;letter-spacing:.01em;color:#173d4b}
 .sponsor-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .sponsor-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:132px;padding:10px 16px;background:#173d4b;color:#fff;text-decoration:none;font-weight:700;border-radius:5px;border:2px solid #173d4b}
