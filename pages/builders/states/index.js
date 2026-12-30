@@ -1,5 +1,5 @@
-import Head from 'next/head';
 import Link from 'next/link';
+import SeoHead from '../../../lib/seo-head';
 import { stateDirectoryListings, statesWithBuilders } from '../../../lib/state-directory.mjs';
 
 export async function getServerSideProps({ req }) {
@@ -9,7 +9,7 @@ export async function getServerSideProps({ req }) {
 
 export default function BrowseStates({ states }) {
   return <>
-    <Head><title>Browse Builders by State | Food Truck Builder Directory</title></Head>
+    <SeoHead title="Browse Builders by State | Food Truck Builder Directory" description="Browse food truck, trailer, and mobile kitchen builders by state on Food Truck Builder Directory." path="/builders/states" />
     <h1>Browse builders by state</h1>
     <p>See shops located in each state and builders that report serving it.</p>
     {states.length > 0 ? <ul>

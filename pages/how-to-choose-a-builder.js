@@ -1,4 +1,4 @@
-import Head from 'next/head';
+import SeoHead from '../lib/seo-head';
 
 const sections = [
   ['plan', 'Plan your mobile kitchen'],
@@ -34,10 +34,11 @@ function Comparison({ title, columns, rows, emphasizeLast = false }) {
 
 export default function BuyerGuide() {
   return <>
-    <Head>
-      <title>How to Choose a Food Truck or Trailer Builder | Food Truck Builder Directory</title>
-      <meta name="description" content="A free buyer’s guide to planning a mobile kitchen, comparing food truck and trailer builder quotes, and knowing what to get in writing before you sign." />
-    </Head>
+    <SeoHead
+      title="How to Choose a Food Truck or Trailer Builder | Food Truck Builder Directory"
+      description="Read the Food Truck Builder Directory guide to choosing a food truck, trailer, or mobile kitchen builder."
+      path="/how-to-choose-a-builder"
+    />
     <article className="buyer-guide">
       <a href="/">← Back to the directory</a>
       <h1>How to Choose a Food Truck or Trailer Builder</h1>

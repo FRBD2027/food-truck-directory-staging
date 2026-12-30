@@ -1,5 +1,5 @@
-import Head from 'next/head';
 import Link from 'next/link';
+import SeoHead from '../../../lib/seo-head';
 import { stateDirectoryListings, statesWithBuilders, stateSlug } from '../../../lib/state-directory.mjs';
 import { Cards } from '../../../lib/ui';
 
@@ -18,15 +18,16 @@ export async function getServerSideProps({ req, params }) {
   const local = rows.filter(row => stateSlug(row.state) === slug);
   const other = rows.filter(row => stateSlug(row.state) !== slug &&
     (row.service || '').split('|').some(area => [slug, 'us'].includes(stateSlug(area))));
-  return { props: { name, intro, local, other } };
+  return { props: { name, slug, intro, local, other } };
 }
 
-export default function StateBuilders({ name, intro, local, other }) {
+export default function StateBuilders({ name, slug, intro, local, other }) {
   return <>
-    <Head>
-      <title>{`Food Truck & Trailer Builders in ${name} | Food Truck Builder Directory`}</title>
-      <meta name="description" content={`Compare food truck, trailer and mobile kitchen builders located in or serving ${name}.`} />
-    </Head>
+    <SeoHead
+      title={`Food Truck & Trailer Builders in ${name} | Food Truck Builder Directory`}
+      description={`Food Truck & Trailer Builders in ${name}. Compare food truck, trailer, and mobile kitchen builders on Food Truck Builder Directory.`}
+      path={'/builders/states/' + slug}
+    />
     <p><Link href="/builders/states">← Browse by state</Link></p>
     <h1>Food Truck and Mobile Kitchen Builders in {name}</h1>
     <p>{intro}</p>
