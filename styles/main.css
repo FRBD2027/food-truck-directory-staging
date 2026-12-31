@@ -47,7 +47,38 @@ header .account-nav a,header .account-nav button.linkish,header .site-nav a{colo
 .contact-page{margin-left:auto;margin-right:auto}
 .contact-page h1{font-size:clamp(2rem,5vw,3.25rem)}
 .hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
-@media(max-width:640px){.header-tools{width:100%;justify-content:flex-start}.site-footer{padding-bottom:32px}}
+@media(max-width:640px){header{flex-wrap:wrap}.header-tools{width:100%;justify-content:flex-start}.site-nav,.account-nav{flex-wrap:wrap}.site-footer{padding-bottom:32px}}
+.resources-index,.resource-page,.related-resources{max-width:50rem;margin-left:auto;margin-right:auto}
+.resources-index h1,.resource-page h1{font-size:clamp(2rem,5vw,3.25rem);line-height:1.15}
+.resource-cards{display:grid;gap:16px}
+.resource-card{padding:0;overflow:hidden}
+.resource-card-photo{display:block}
+.resource-card img,.resource-photo{display:block;width:100%;height:auto;max-height:none;object-fit:cover}
+.resource-card img{aspect-ratio:3/2}
+.resource-card-date,.resource-date,.resource-byline,.resource-credit{color:#495e66}
+.resource-card h2,.resource-card h3,.resource-card p,.resource-card-date{margin:0;padding:0 20px}
+.resource-card-date{padding-top:16px;font-size:14px}
+.resource-card h2,.resource-card h3{padding-top:8px;font-size:1.35rem}
+.resource-card p{padding-top:8px}
+.resource-card p:last-child{padding-bottom:20px}
+.resource-card h2 a,.resource-card h3 a{color:inherit;text-decoration:none}
+.resource-page{line-height:1.7}
+.resource-page h1{margin-bottom:8px}
+.resource-byline{margin:0;font-weight:700}
+.resource-date{margin:4px 0 18px}
+.resource-figure{margin:0 0 1.5rem}
+.resource-photo{border-radius:6px}
+.resource-credit{margin-top:8px;font-size:14px}
+.resource-body h2{margin-top:2.1rem;font-size:clamp(1.4rem,3vw,1.85rem)}
+.resource-body h3{margin-top:1.4rem;font-size:1.2rem}
+.resource-body a{text-decoration:underline;text-underline-offset:.2em}
+.resource-body li+li{margin-top:.4rem}
+.related-resources{margin-top:2.5rem}
+.related-resources h2{margin-bottom:1rem}
+@media(max-width:640px){
+  .resource-page,.resources-index,.related-resources{padding-left:0;padding-right:0}
+  .resource-body{font-size:1.02rem}
+}
 .form-card{max-width:42rem}
 .stack-form{display:grid;gap:16px}
 fieldset{border:1px solid #d5dfe1;border-radius:8px;margin:0;padding:16px}

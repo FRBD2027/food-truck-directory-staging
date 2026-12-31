@@ -25,6 +25,7 @@ export default function App({ Component, pageProps, liveSite = false }) {
       <div className="header-tools">
         <nav className="site-nav" aria-label="Site">
           <a href="/about">About</a>
+          <a href="/resources">Resources</a>
           <a href="/contact">Contact</a>
         </nav>
         <AccountNav />
