@@ -8,6 +8,7 @@ related_slugs:
   - "food-truck-vs-trailer-first-time-buyers"
   - "food-truck-cash-flow-basics-for-buyers"
   - "how-to-compare-food-truck-builders-beyond-price"
+  - "nationwide-builder-vs-local-builder-pros-cons-and-when-each-makes-sense"
 photo_idea: "Warm natural-light photo of a smiling first-time food truck entrepreneur reviewing a simple menu sketch and notepad at a bright table with a builder inside a clean fabrication shop, with an unfinished stainless-steel truck kitchen softly visible in the background."
 date: 2026-12-31
 photo_alt: "A food truck owner raising the serving-window awning on a green food truck on a sunny day."
