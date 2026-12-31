@@ -58,6 +58,7 @@ header .account-nav a,header .account-nav button.linkish,header .site-nav a{colo
 .resource-card-date,.resource-date,.resource-byline,.resource-credit{color:#495e66}
 .resource-card h2,.resource-card h3,.resource-card p,.resource-card-date{margin:0;padding:0 20px}
 .resource-card-date{padding-top:16px;font-size:14px}
+.resource-card-text .resource-card-date{padding-top:20px}
 .resource-card h2,.resource-card h3{padding-top:8px;font-size:1.35rem}
 .resource-card p{padding-top:8px}
 .resource-card p:last-child{padding-bottom:20px}

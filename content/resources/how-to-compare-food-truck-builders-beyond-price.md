@@ -8,6 +8,7 @@ related_slugs:
   - "what-food-truck-builders-wish-first-time-buyers-understood-before-reaching-out"
   - "nationwide-builder-vs-local-builder-pros-cons-and-when-each-makes-sense"
   - "food-truck-cash-flow-basics-for-buyers"
+  - "a-practical-guide-to-choosing-a-food-truck-builder"
 photo_idea: "Bright, candid photo of an aspiring food truck owner sitting at a café table comparing two printed build estimates side by side with a pen and notebook, looking focused and confident."
 date: 2026-12-31
 photo_alt: "Two people at a café table reviewing a printed document together."

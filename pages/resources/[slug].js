@@ -33,7 +33,7 @@ export async function getServerSideProps({ params }) {
 
 export default function ResourcePage({ resource, related, jsonLd }) {
   const path = '/resources/' + resource.slug;
-  const image = canonicalUrl(resource.photo);
+  const image = resource.photo ? canonicalUrl(resource.photo) : '';
   return <>
     <SeoHead
       title={resource.seoTitle + ' | Food Truck Builder Directory'}
@@ -53,7 +53,7 @@ export default function ResourcePage({ resource, related, jsonLd }) {
       <h1>{resource.title}</h1>
       <p className="resource-byline">By Daniel Fletcher, Founder</p>
       <p className="resource-date"><time dateTime={resource.date}>{formatResourceDate(resource.date)}</time></p>
-      <figure className="resource-figure">
+      {resource.photo ? <figure className="resource-figure">
         <img className="resource-photo" src={resource.photo} alt={resource.photoAlt} width="1600" height="1066" />
         {resource.photoCredit ? <figcaption className="resource-credit">
           Photo by {resource.photoCreditUrl
@@ -61,17 +61,17 @@ export default function ResourcePage({ resource, related, jsonLd }) {
             : resource.photoCredit}
           {' '}on Pexels
         </figcaption> : null}
-      </figure>
+      </figure> : null}
       <div className="resource-body" dangerouslySetInnerHTML={{ __html: resource.html }} />
     </article>
     {related.length ? <section className="related-resources" aria-labelledby="related-resources-title">
       <h2 id="related-resources-title">Related resources</h2>
       <div className="resource-cards">
         {related.map(item => (
-          <article className="resource-card" key={item.slug}>
-            <a className="resource-card-photo" href={'/resources/' + item.slug}>
+          <article className={'resource-card' + (item.photo ? '' : ' resource-card-text')} key={item.slug}>
+            {item.photo ? <a className="resource-card-photo" href={'/resources/' + item.slug}>
               <img src={item.photo} alt={item.photoAlt} width="1600" height="1066" />
-            </a>
+            </a> : null}
             <p className="resource-card-date"><time dateTime={item.date}>{formatResourceDate(item.date)}</time></p>
             <h3><a href={'/resources/' + item.slug}>{item.title}</a></h3>
             <p>{item.excerpt}</p>

@@ -98,7 +98,6 @@ const homePaths = [
 
 const guidePaths = [
   '/download-the-how-to-choose-a-builder-guide',
-  '/a-practical-guide-to-choosing-a-food-truck-builder',
   '/food-truck-cash-flow-basics-for-buyers',
   '/food-truck-vs-trailer-first-time-buyers',
   '/the-truck-decision-most-food-truck-operators-make-too-late',
@@ -141,6 +140,10 @@ function legacyRedirects() {
   rules.push(...bothSlashes(
     '/nationwide-builder-vs-local-builder-pros-cons-and-when-each-makes-sense',
     '/resources/nationwide-builder-vs-local-builder-pros-cons-and-when-each-makes-sense',
+  ));
+  rules.push(...bothSlashes(
+    '/a-practical-guide-to-choosing-a-food-truck-builder',
+    '/resources/a-practical-guide-to-choosing-a-food-truck-builder',
   ));
   rules.push(...bothSlashes('/articles', '/resources'));
   rules.push({

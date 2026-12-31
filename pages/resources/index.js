@@ -24,10 +24,10 @@ export default function ResourcesIndex({ resources }) {
       <p className="intro">Guides and advice for future food truck owners</p>
       {resources.length ? <div className="resource-cards">
         {resources.map(resource => (
-          <article className="resource-card" key={resource.slug}>
-            <a className="resource-card-photo" href={'/resources/' + resource.slug}>
+          <article className={'resource-card' + (resource.photo ? '' : ' resource-card-text')} key={resource.slug}>
+            {resource.photo ? <a className="resource-card-photo" href={'/resources/' + resource.slug}>
               <img src={resource.photo} alt={resource.photoAlt} width="1600" height="1066" />
-            </a>
+            </a> : null}
             <p className="resource-card-date"><time dateTime={resource.date}>{formatResourceDate(resource.date)}</time></p>
             <h2><a href={'/resources/' + resource.slug}>{resource.title}</a></h2>
             <p>{resource.excerpt}</p>
