@@ -10,9 +10,6 @@ related_slugs:
   - "nationwide-builder-vs-local-builder-pros-cons-and-when-each-makes-sense"
 photo_idea: "Clean, sunlit photo of a happy first-time food truck owner signing a printed build agreement across a wooden shop table with a builder, with a simple kitchen floor-plan sketch beside them."
 date: 2026-12-31
-photo_alt: "Two people reviewing a printed floor plan together at a wooden table."
-photo_credit: "Alena Darmel"
-photo_credit_url: "https://www.pexels.com/photo/people-looking-at-blueprints-7642124/"
 ---
 
 You have a food concept you believe in, and you are ready to turn it into a real mobile business. Then you start searching for food truck builders—and suddenly you are staring at dozens of websites, wildly different prices, and zero clear roadmap for how to go from an idea to a signed build contract.
