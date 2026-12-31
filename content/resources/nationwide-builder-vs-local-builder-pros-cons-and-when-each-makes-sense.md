@@ -11,6 +11,9 @@ related_slugs:
   - "a-practical-guide-to-choosing-a-food-truck-builder"
 photo_idea: "Bright, welcoming wide shot of a food truck owner standing beside a newly finished food truck parked outside a clean fabrication shop bay, chatting with the builder with a clipboard in hand."
 date: 2026-12-31
+photo_alt: "A smiling food truck owner in an apron standing with arms crossed in front of a food truck."
+photo_credit: "Kampus Production"
+photo_credit_url: "https://www.pexels.com/photo/cheerful-ethnic-male-food-truck-waiter-standing-with-crossed-arms-5920774/"
 ---
 
 Once you start browsing food truck builders, you quickly notice two very different kinds of shops: large **nationwide builders** that ship trucks and trailers across the country, and **local builders** operating in your own city, state, or region.
