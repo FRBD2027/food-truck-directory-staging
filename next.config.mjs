@@ -154,6 +154,9 @@ function legacyRedirects() {
 }
 
 export default {
+  // Proxy handles trailing-slash redirects so old WordPress URLs can 308
+  // straight to /resources/<slug> instead of first dropping the slash.
+  skipTrailingSlashRedirect: true,
   outputFileTracingIncludes: {
     '/*': ['./content/resources/**/*'],
   },

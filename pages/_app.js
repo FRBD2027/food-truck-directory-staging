@@ -40,6 +40,8 @@ export default function App({ Component, pageProps, liveSite = false }) {
 App.getInitialProps = async (appContext) => {
   const appProps = await NextApp.getInitialProps(appContext);
   const req = appContext.ctx.req;
+  // Pages that use getStaticProps have no req at build time, so liveSite stays
+  // false and production HTML is baked with noindex. Keep public pages on SSR.
   const host = req ? hostFromRequest(req) : (typeof window !== 'undefined' ? window.location.hostname : '');
   return { ...appProps, liveSite: isLiveHost(host) };
 };

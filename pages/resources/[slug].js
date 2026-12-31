@@ -3,7 +3,6 @@ import SeoHead from '../../lib/seo-head';
 import { formatResourceDate } from '../../lib/resource-format.mjs';
 import {
   getResource,
-  listResources,
   relatedResources,
   renderResourceHtml,
   resourceCardProps,
@@ -11,14 +10,9 @@ import {
 } from '../../lib/resources.mjs';
 import { canonicalUrl } from '../../lib/seo.mjs';
 
-export async function getStaticPaths() {
-  return {
-    paths: listResources().map(resource => ({ params: { slug: resource.slug } })),
-    fallback: false,
-  };
-}
-
-export async function getStaticProps({ params }) {
+// Request-time rendering is required so _app can read the Host header.
+// Static generation bakes liveSite=false and emits noindex on production.
+export async function getServerSideProps({ params }) {
   const resource = getResource(params.slug);
   if (!resource) return { notFound: true };
   return {
