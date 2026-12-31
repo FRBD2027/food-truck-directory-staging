@@ -2,7 +2,9 @@ import SeoHead from '../../lib/seo-head';
 import { formatResourceDate } from '../../lib/resource-format.mjs';
 import { listResources, resourceCardProps } from '../../lib/resources.mjs';
 
-export async function getStaticProps() {
+// Request-time rendering is required so _app can read the Host header.
+// Static generation bakes liveSite=false and emits noindex on production.
+export async function getServerSideProps() {
   return {
     props: {
       resources: listResources().map(resourceCardProps),
