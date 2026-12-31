@@ -8,6 +8,7 @@ related_slugs:
   - "how-to-compare-food-truck-builders-beyond-price"
   - "what-food-truck-builders-wish-first-time-buyers-understood-before-reaching-out"
   - "food-truck-vs-trailer-first-time-buyers"
+  - "a-practical-guide-to-choosing-a-food-truck-builder"
 photo_idea: "Bright, welcoming wide shot of a food truck owner standing beside a newly finished food truck parked outside a clean fabrication shop bay, chatting with the builder with a clipboard in hand."
 date: 2026-12-31
 photo_alt: "A vintage green food truck with wooden side panels parked on a rural dirt road."
