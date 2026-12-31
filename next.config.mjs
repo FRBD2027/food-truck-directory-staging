@@ -98,7 +98,6 @@ const homePaths = [
 
 const guidePaths = [
   '/download-the-how-to-choose-a-builder-guide',
-  '/what-food-truck-builders-wish-first-time-buyers-understood-before-reaching-out',
   '/how-to-compare-food-truck-builders-beyond-price',
   '/nationwide-builder-vs-local-builder-pros-cons-and-when-each-makes-sense',
   '/a-practical-guide-to-choosing-a-food-truck-builder',
@@ -133,10 +132,28 @@ function legacyRedirects() {
   rules.push(...bothSlashes('/register', '/signup'));
   rules.push(...bothSlashes('/forgot', '/forgot-password'));
   for (const source of guidePaths) rules.push(...bothSlashes(source, '/how-to-choose-a-builder'));
+  rules.push(...bothSlashes(
+    '/what-food-truck-builders-wish-first-time-buyers-understood-before-reaching-out',
+    '/resources/what-food-truck-builders-wish-first-time-buyers-understood-before-reaching-out',
+  ));
+  rules.push(...bothSlashes('/articles', '/resources'));
+  rules.push({
+    source: '/articles/:slug',
+    destination: '/resources/:slug',
+    permanent: true,
+  });
+  rules.push({
+    source: '/articles/:slug/',
+    destination: '/resources/:slug',
+    permanent: true,
+  });
   return rules;
 }
 
 export default {
+  outputFileTracingIncludes: {
+    '/*': ['./content/resources/**/*'],
+  },
   async redirects() {
     return [
       { source: '/admin/queue', destination: '/review', permanent: false },
