@@ -1,7 +1,7 @@
 import { rejectCrossSite, rejectMethod, sendMessage, setupHint } from '../../../lib/api.mjs';
 import { adminEditNotice, formatNoticeDate, listingChanges } from '../../../lib/listing-changes.mjs';
 import { readSession } from '../../../lib/directory-session.mjs';
-import { listingFromInput } from '../../../lib/listing-fields.mjs';
+import { listingFromInput, resolveListingSlug } from '../../../lib/listing-fields.mjs';
 
 export const config = { api: { bodyParser: { sizeLimit: '64kb' } } };
 
@@ -25,8 +25,18 @@ export default async function updateListing(req, res) {
     return sendMessage(res, 403, 'You can edit a listing after your claim or submission is approved.');
   }
 
-  const parsed = listingFromInput(req.body, { id, mode: 'edit', current: current.data.body || {} });
+  const input = session.isAdmin ? req.body : { ...req.body, slug: current.data.slug };
+  const parsed = listingFromInput(input, { id, mode: 'edit', current: current.data.body || {} });
   if (!parsed.ok) return sendMessage(res, 400, parsed.message);
+  const slug = resolveListingSlug({
+    isAdmin: session.isAdmin,
+    mode: 'edit',
+    submittedSlug: parsed.slug,
+    currentSlug: current.data.slug,
+    name: parsed.body.name,
+  });
+  parsed.slug = slug;
+  parsed.body.slug = slug;
   const changes = listingChanges(current.data.body || {}, current.data.slug, parsed.body, parsed.slug);
   if (changes.length === 0) return sendMessage(res, 200, 'No changes to save.');
 

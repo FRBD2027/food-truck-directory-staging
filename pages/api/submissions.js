@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { rejectCrossSite, rejectMethod, sendMessage, setupHint } from '../../lib/api.mjs';
 import { readSession } from '../../lib/directory-session.mjs';
-import { listingFromInput } from '../../lib/listing-fields.mjs';
+import { listingFromInput, resolveListingSlug } from '../../lib/listing-fields.mjs';
 import { sendDirectoryEmail, siteOrigin } from '../../lib/notify.mjs';
 
 export const config = { api: { bodyParser: { sizeLimit: '64kb' } } };
@@ -25,8 +25,17 @@ export default async function submissions(req, res) {
   if (!session.userId) return sendMessage(res, 401, 'Sign in before submitting a listing.');
 
   const id = 'submission-' + randomUUID();
-  const parsed = listingFromInput(req.body, { id, mode: 'create' });
+  const input = session.isAdmin ? req.body : { ...req.body, slug: '' };
+  const parsed = listingFromInput(input, { id, mode: 'create' });
   if (!parsed.ok) return sendMessage(res, 400, parsed.message);
+  const slug = resolveListingSlug({
+    isAdmin: session.isAdmin,
+    mode: 'create',
+    submittedSlug: parsed.slug,
+    name: parsed.body.name,
+  });
+  parsed.slug = slug;
+  parsed.body.slug = slug;
 
   let savedSlug = '';
   let lastError = null;

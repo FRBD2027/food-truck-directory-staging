@@ -40,11 +40,12 @@ export async function getServerSideProps({ req, res, params }) {
       hasOwner: Boolean(row.data.owner_id),
       typeOptions: [...new Set([...BUILD_TYPES, ...initial.types])],
       initial,
+      isAdmin: session.isAdmin,
     },
   };
 }
 
-export default function EditListing({ configured = false, missing = false, waiting = '', pending = false, name = '', id = '', slug = '', asAdmin = false, hasOwner = false, typeOptions = [], initial = null }) {
+export default function EditListing({ configured = false, missing = false, waiting = '', pending = false, name = '', id = '', slug = '', asAdmin = false, hasOwner = false, typeOptions = [], initial = null, isAdmin = false }) {
   return <section className="form-card">
     <p><a href="/account">Back to your account</a></p>
     <h1>Edit listing</h1>
@@ -67,6 +68,7 @@ export default function EditListing({ configured = false, missing = false, waiti
         typeOptions={typeOptions}
         submitLabel="Save and publish"
         donePath={asAdmin ? '/builders/' + slug : '/account?saved=edit'}
+        canEditSlug={isAdmin}
       />
       <ListingImagesEditor listingId={id} />
     </>}

@@ -6,10 +6,10 @@ export async function getServerSideProps({ req, res }) {
   const session = await readSession(req, res);
   if (!session.configured) return { props: { configured: false, initial: emptyListingForm() } };
   if (!session.userId) return loginRedirect('/account/submit');
-  return { props: { configured: true, initial: emptyListingForm() } };
+  return { props: { configured: true, initial: emptyListingForm(), isAdmin: session.isAdmin } };
 }
 
-export default function SubmitListing({ configured, initial }) {
+export default function SubmitListing({ configured, initial, isAdmin = false }) {
   if (!configured) {
     return <section className="form-card"><h1>Submit a listing</h1><p className="notice error">Builder sign-in is not configured on this site yet.</p></section>;
   }
@@ -23,6 +23,7 @@ export default function SubmitListing({ configured, initial }) {
       initial={initial}
       submitLabel="Submit for review"
       donePath="/account?saved=new"
+      canEditSlug={isAdmin}
     />
   </section>;
 }
