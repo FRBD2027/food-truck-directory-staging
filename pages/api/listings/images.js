@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { rejectCrossSite, rejectMethod, sendMessage, setupHint } from '../../../lib/api.mjs';
 import { readSession } from '../../../lib/directory-session.mjs';
-import { canAddPhoto, extensionForType, imageTypeFromBytes, MAX_STORED_BYTES } from '../../../lib/image-files.mjs';
+import { canAddPhoto, extensionForType, imageTypeFromBytes, listingImageStoragePath, MAX_STORED_BYTES } from '../../../lib/image-files.mjs';
 import { adminEditNotice, formatNoticeDate } from '../../../lib/listing-changes.mjs';
 import { SUPABASE_URL } from '../../../lib/supabase/env.mjs';
 
@@ -151,9 +151,7 @@ async function uploadImage(req, res, session, listing) {
   }
 
   const ext = extensionForType(mime);
-  const path = kind === 'logo'
-    ? listing.id + '/logo.' + ext
-    : listing.id + '/' + randomUUID() + '.' + ext;
+  const path = listingImageStoragePath(listing.id, kind, ext, randomUUID());
 
   if (kind === 'logo') {
     const old = await session.supabase.from('listing_images').select('id, storage_path').eq('listing_id', listing.id).eq('kind', 'logo').maybeSingle();
