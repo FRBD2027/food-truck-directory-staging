@@ -116,10 +116,25 @@ function legacyRedirects() {
     rules.push(...bothSlashes('/places/' + slug, '/builders/' + slug));
   }
   rules.push(...bothSlashes('/browse-food-truck-mobile-kitchen-builders-by-state', '/builders/states'));
+  // These five WordPress slugs named a different state than the published page.
+  // List them before the generic state loop so they win.
+  rules.push(...bothSlashes('/food-truck-mobile-kitchen-builders-in-texas', '/builders/states/tennessee'));
+  rules.push(...bothSlashes('/food-truck-mobile-kitchen-builders-in-california-2', '/builders/states/georgia'));
+  rules.push(...bothSlashes('/food-truck-mobile-kitchen-builders-in-arizona', '/builders/states/colorado'));
+  rules.push(...bothSlashes('/food-truck-mobile-kitchen-builders-in-north-carolina', '/builders/states/new-york'));
+  rules.push(...bothSlashes('/food-truck-mobile-kitchen-builders-in-kentucky', '/builders/states/michigan'));
+  const mismatchedSources = new Set([
+    '/food-truck-mobile-kitchen-builders-in-texas',
+    '/food-truck-mobile-kitchen-builders-in-california-2',
+    '/food-truck-mobile-kitchen-builders-in-arizona',
+    '/food-truck-mobile-kitchen-builders-in-north-carolina',
+    '/food-truck-mobile-kitchen-builders-in-kentucky',
+  ]);
   for (const state of stateSlugs) {
     const destination = '/builders/states/' + state;
-    rules.push(...bothSlashes('/food-truck-mobile-kitchen-builders-in-' + state, destination));
-    rules.push(...bothSlashes('/food-truck-mobile-kitchen-builders-in-' + state + '-2', destination));
+    const source = '/food-truck-mobile-kitchen-builders-in-' + state;
+    if (!mismatchedSources.has(source)) rules.push(...bothSlashes(source, destination));
+    if (!mismatchedSources.has(source + '-2')) rules.push(...bothSlashes(source + '-2', destination));
   }
   rules.push(...bothSlashes('/food-truck-mobile-kitchen-builders-in-ontario', '/builders/states'));
   rules.push(...bothSlashes('/food-truck-mobile-kitchen-builders-in-ontario-2', '/builders/states'));
