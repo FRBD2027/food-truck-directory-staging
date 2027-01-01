@@ -10,6 +10,8 @@ related_slugs:
   - "how-to-compare-food-truck-builders-beyond-price"
 photo_idea: "Warm, natural-light photo of a smiling aspiring food truck owner at a kitchen table with a mug of coffee, a simple notebook budget, a laptop, and a hand-drawn menu list."
 date: 2027-01-01
+photo_alt: "Illustration of a food truck, a calculator, and stacks of coins connected by green arrows in a circle, showing cash flow."
+photo_credit: "Food Truck Builder Directory"
 ---
 
 Buying a food truck is one of the biggest leaps an aspiring food entrepreneur will ever take. It is exciting to spend weeks perfecting your menu, dreaming up your exterior wrap, and imagining your kitchen layout.

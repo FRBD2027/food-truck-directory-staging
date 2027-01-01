@@ -54,7 +54,7 @@ header .account-nav a,header .account-nav button.linkish,header .site-nav a{colo
 .resource-card{padding:0;overflow:hidden}
 .resource-card-photo{display:block}
 .resource-card img,.resource-photo{display:block;width:100%;height:auto;max-height:none;object-fit:cover}
-.resource-card img{aspect-ratio:3/2}
+.resource-card img{aspect-ratio:3/2;object-fit:contain;background:#fff}
 .resource-card-date,.resource-date,.resource-byline,.resource-credit{color:#495e66}
 .resource-card h2,.resource-card h3,.resource-card p,.resource-card-date{margin:0;padding:0 20px}
 .resource-card-date{padding-top:16px;font-size:14px}
