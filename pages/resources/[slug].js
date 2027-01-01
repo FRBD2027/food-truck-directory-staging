@@ -56,10 +56,10 @@ export default function ResourcePage({ resource, related, jsonLd }) {
       {resource.photo ? <figure className="resource-figure">
         <img className="resource-photo" src={resource.photo} alt={resource.photoAlt} width="1600" height="1066" />
         {resource.photoCredit ? <figcaption className="resource-credit">
-          Photo by {resource.photoCreditUrl
-            ? <a href={resource.photoCreditUrl} target="_blank" rel="noopener noreferrer">{resource.photoCredit}</a>
-            : resource.photoCredit}
-          {' '}on Pexels
+          {resource.photoCreditUrl ? <>
+            Photo by <a href={resource.photoCreditUrl} target="_blank" rel="noopener noreferrer">{resource.photoCredit}</a>
+            {' '}on Pexels
+          </> : <>Illustration by {resource.photoCredit}</>}
         </figcaption> : null}
       </figure> : null}
       <div className="resource-body" dangerouslySetInnerHTML={{ __html: resource.html }} />
