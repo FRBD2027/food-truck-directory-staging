@@ -98,7 +98,6 @@ const homePaths = [
 
 const guidePaths = [
   '/download-the-how-to-choose-a-builder-guide',
-  '/food-truck-cash-flow-basics-for-buyers',
   '/food-truck-vs-trailer-first-time-buyers',
   '/the-truck-decision-most-food-truck-operators-make-too-late',
 ];
@@ -144,6 +143,10 @@ function legacyRedirects() {
   rules.push(...bothSlashes(
     '/a-practical-guide-to-choosing-a-food-truck-builder',
     '/resources/a-practical-guide-to-choosing-a-food-truck-builder',
+  ));
+  rules.push(...bothSlashes(
+    '/food-truck-cash-flow-basics-for-buyers',
+    '/resources/food-truck-cash-flow-basics-for-buyers',
   ));
   rules.push(...bothSlashes('/articles', '/resources'));
   rules.push({
